@@ -51,7 +51,7 @@ pipeline {
                 echo 'Starting SonarQube code analysis...'
 
                 withSonarQubeEnv('SonarQube') {
-                    bat 'mvn org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dsonar.projectKey=CalculatorCI'
+                    bat 'mvn org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dsonar.projectKey=alculatorCI'
                 }
             }
         }
