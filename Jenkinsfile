@@ -44,9 +44,22 @@ pipeline {
                 bat 'mvn package -DskipTests'
             }
         }
+
+        // NEW STAGE: SONARQUBE ANALYSIS
+        stage('SonarQube Code Analysis') {
+            steps {
+                echo 'Starting SonarQube code analysis...'
+
+                withSonarQubeEnv('SonarQube') {
+                    bat 'mvn org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dsonar.projectKey=CalculatorCI'
+                }
+            }
+        }
+
     }
 
     post {
+
         success {
             echo 'BUILD SUCCESSFUL!'
         }
@@ -58,5 +71,7 @@ pipeline {
         always {
             echo 'CI Pipeline Execution Completed.'
         }
+
     }
+
 }
